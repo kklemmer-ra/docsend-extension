@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "DocSend Slide Capturer",
+  "version": "1.2.0",
+  "description": "Automatically screenshot DocSend slides and export as PDF",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "downloads",
+    "tabs",
+    "offscreen"
+  ],
+  "host_permissions": [
+    "https://docsend.com/*",
+    "https://*.docsend.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://docsend.com/*", "https://*.docsend.com/*"],
+      "js": ["content.js"]
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  }
+}
